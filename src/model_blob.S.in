@@ -1,0 +1,9 @@
+/* x86-64: a "large" section keeps the >1 GB blob away from code and data */
+    .section .lrodata.model,"al",@progbits
+    .balign 4096
+    .globl torjoman_model_start
+    .globl torjoman_model_end
+torjoman_model_start:
+    .incbin "@TORJOMAN_MODEL@"
+torjoman_model_end:
+    .section .note.GNU-stack,"",@progbits
